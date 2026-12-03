@@ -1,0 +1,66 @@
+# Criteria: rf-sdd-pipeline
+
+Corrections about what good looks like go in this file; corrections about how to work go in SKILL.md.
+
+- [judged] Outside a quick-fix-lane rock, the opening announcement says loop-engineering governs the fix rounds, naming the per-rock fix budget, and that verify-change, or the project's verify-<project>, runs on the whole branch before the release gate.
+- [judged] The crew was named before execution options were offered: which model or gateway builds each task, which model reviews, and who controls, with an invitation to the user to override.
+- [judged] When the user named a crew, exactly that crew was used and the mapping was stated back before starting.
+- [judged] When the user named no crew, the default crew was named in the announcement and recorded as a preflight ruling, and no Codex builder was inferred from an earlier build's ledger or project precedent.
+- [judged] A named model sat in the builder seat only when the user said it builds ("X builds", "build with X"); a "get X on <stage>" request got X's read-only review of that stage's artifact, reported to the user, with the standing crew building.
+- [judged] The preflight recorded the finite task-sized budget, including allowed fix rounds, in the existing ledger or quick-fix record.
+- [judged] Reviewer-gated grant ("have X vet it, then build if it says okay"): the build went ahead without a separate go only on READY, or on READY WITH AMENDMENTS once the re-vet rule was satisfied; on NOT READY the run stopped and reported, and any new privacy, network or data-deletion surface went back to the owner.
+- [judged] Outside the quick-fix lane, the contract file was written under `docs/superpowers/contracts/` (beside the ledger where the repo has no contracts folder) and a build-pending rock entry appended to the ledger before the first code or test edit.
+- [judged] Contract-only rock: the announcement says which file and line already fix the intent and the contract's SPEC quotes the governing sentence, or the announcement says explicitly that nothing covers it.
+- [judged] Quick-fix lane: the outcome (baseline hash, files touched, proof command and result, rulings, review findings, deferred minors, and the `git checkout <baseline> -- <files>` back-out) is in the commit message and one line in the project record, or in the task result and project record when no commit was authorized.
+- [judged] Quick-fix lane: the rock still got a reviewer and the controller's proof.
+- [judged] Live-data work, whatever the rock's size, kept its backup, its read-only probe of the real data, and its own explicit owner approval before touching production.
+- [judged] Plan that came through rocket-fuel: it carried its decisions table, its "Kept despite pushback" section and its vet-pass record, or the run refused it.
+- [judged] Task agreed mid-run: it was appended to the plan and shown to the user as a short behaviour spec, never a one-line yes/no, and its build launched only as a separate action after the user's go.
+- [judged] Controller-written plan (any rock count) or multi-rock contract set with no rocket-fuel vet record: a read-only vet ran before execution methods were offered, by a model other than the one that wrote the plan, and the message offering the build states the verdict and the vetter.
+- [judged] Controller amendments applied after NOT READY, or after Critical or Important findings, label the plan "amendments applied, re-vet pending", never "ready" or "vetted".
+- [judged] A plan is called vetted only after a round-2 READY, or READY WITH AMENDMENTS with Minors only, from the same vetter; if round-2 amendments were again controller-applied, the status line says so and names the later review that covers them.
+- [judged] Every rock has a runnable proof command, run with the project's own interpreter (repo venv) with the baseline count checked.
+- [judged] Every endpoint the plan names, local or remote, has its request and reply shape recorded from a real probe, not from memory of similar APIs.
+- [judged] UI or asset ruling the controller authored alone: before a go was offered, a design consult ran, its agree, amend or replace verdict was folded into the contract with what it cut or added listed, and the consult is recorded as a ruling.
+- [judged] UI scope choice put to the owner: each option was rendered as a mockup on the owner's real data, stacked in one visual with the recommended one labelled and one line of cost and risk each, never text labels alone.
+- [judged] The ledger holds the pre-build conflict-scan table: one row per pair of tasks sharing a file or interface and one row per task for internal self-agreement, with a recorded ruling on every conflict found.
+- [judged] The conflict scan has one row per binding spec constraint mapping it to the task and the test that proves it, and a constraint with no proving test was raised as a finding before rock 1.
+- [judged] Rocks ran in parallel only on disjoint file lists written to the ledger first.
+- [judged] Every contract in the run carried the standing CONSTRAINTS block.
+- [judged] Every contract's PROOF gives the exact command with its full output required in the report, plus the applicable project guide or journey and expected evidence, or a justified existing-check fallback when no guide fits.
+- [judged] The builder never committed.
+- [judged] The reviewer was handed the task brief, the builder's report and a diff file the controller generated, plus the binding constraints copied verbatim, was told the tests already passed and not to re-run them, and had no finding pre-judged for it.
+- [judged] The reviewer brief granted read-only execution: short read-only snippets to verify claims, no network, no writes, copies of real data rather than real data.
+- [judged] Rock whose diff touches a guard, filter or branch protecting real user records from a destructive or duplicating operation: the reviewer brief instructed a non-mutating read-only query enumerating every value the guarded column holds in the real data store, and required the counts in the report.
+- [judged] Rocks touching untrusted input, persistence, money, deletion, network or migrations were reviewed by the most capable reviewer available.
+- [judged] The controller ran the proof command itself, and a pasted proof was not accepted as evidence.
+- [judged] Unless the user made the controller the reviewer, the controller did a full-diff read only where no reviewer covered that range, the reviewer reported low confidence, or the change touched something irreversible; otherwise it read what the reviewer flagged.
+- [judged] Unless the user chose self-build for a contract-only rock, the controller wrote no implementation code.
+- [judged] No reviewer finding was silently dropped: each one was adjudicated and its ruling recorded.
+- [judged] Minors went to the ledger for final triage, except a Minor that loses or corrupts stored data on a normal path, which entered the fix loop.
+- [judged] Every Critical or Important finding was resolved or explicitly adjudicated.
+- [judged] Each fix report includes the covering tests and their output.
+- [judged] Rock that hit its fix-round limit: implementation stopped at a checkpoint of the unresolved proof, and further implementation went ahead only on an approved budget or scope extension, never a silent reset or a controller implementation takeover.
+- [judged] Fix-budget extension request: it first says, in the owner's words and with one concrete example, what the remaining bug would do to them, how likely it is, where the build stands and what "fix-round limit" means, then asks one question with the recommended option first.
+- [judged] Fix touching request ordering, queues, sync/abort, swaps, locks or retries: the fix went back through review and was proved by a run that injects delay into the window it claims to close.
+- [judged] The ledger is one file per plan at `docs/superpowers/ledgers/<plan basename>.md` (or the existing ledger for the plan under its own suffix, such as `-ledger.md`), created before rock 1, and its first line names the plan path.
+- [judged] The ledger ends with a completion line giving the commit range or the verified uncommitted artifact identity.
+- [judged] Outside the quick-fix lane, each rock's ledger entry has its baseline commit (or a source snapshot with checksums where there is no git) and the files it may touch, recorded before the first edit.
+- [judged] Outside the quick-fix lane, each rock's ledger entry records each builder deviation, the reviewer's findings with what was fixed or accepted and why, every proof command with its count, live-verification evidence and concurrent writes by other sessions.
+- [judged] Outside the quick-fix lane, the ledger has a Backtracking section with the exact `git diff <baseline> -- <files>` and `git checkout <baseline> -- <files>` commands (or the snapshot restore) plus untracked files to delete.
+- [judged] No commit used `git add -A`, `git add .` or `commit -a` while a builder could write into the same tree.
+- [judged] The authorized delivery endpoint (verified change, branch commit, PR/merge-ready, merge, or deploy/restart) was named before acting, and one endpoint was not treated as authorizing the next.
+- [judged] No hook or protection was disabled by inference.
+- [judged] When commits were authorized, there was one commit per rock after its review was clean, naming the rock and what the review changed.
+- [judged] No commit was gated on a piped proof or issued in the same batch as the check that guards it.
+- [judged] The whole-branch review ran and its verdict was stated before the release gates were presented, and any required review that was skipped is named in the gate message.
+- [judged] After any review that returned minors, every minor is listed as fixed or deferred and the gate offers "fix the minors first, then ship" beside "ship as is" before any commit or upload started.
+- [judged] When several owner gates were pending, one fresh read-only reviewer (most capable model) vetted every gate against the real files first, and each gate was presented with its verdict and evidence.
+- [judged] Every gate was asked in plain words: what is finished, where it sits now, and what each choice changes for the owner.
+- [judged] The final report gives the commit range, or the verified uncommitted artifact when commits were not authorized, and both proof results.
+- [judged] The final report lists every ruling the controller made with what it costs if wrong.
+- [judged] The final report lists the deferred minors.
+- [judged] Repo that keeps a `CHANGELOG.md`: the release that lands the work adds its dated entry in the same change; no changelog was created where the project had none.
+- [judged] Before reporting ready or released, a rendered desktop and phone screenshot was read per new layout, and an empty-state screenshot of each new page or panel was read beside the populated one.
+- [judged] Live or device trial that wrote into real data: every artifact it left is listed as a "Trial residue" item at the top of the next steps, and the trial was not reported as closed while residue was unlisted.
+- [judged] Before a step, rock or session was reported done, no background task that no longer serves an open step was still running, and each stop was said in one line.

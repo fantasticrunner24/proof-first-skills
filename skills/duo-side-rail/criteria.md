@@ -1,0 +1,48 @@
+# Criteria: duo-side-rail
+
+Corrections about what good looks like go in this file; corrections about how to work go in SKILL.md.
+
+- [judged] The custom rail layout is used only because the owner chose a Todoist-style layout on the unfolded Duo; otherwise app-resizability's system bars stand.
+- [judged] The rail is detected by a trailing safe-area inset of at least 44 pt while the layout is wide, measured on a background probe that ignores the keyboard.
+- [judged] Every rail change is gated on `railToggle`: folded or outer display, accessibility text sizes, Mac and unfolded portrait keep the normal tabs and system bars (unfolded portrait keeps them unless the owner chose a sidebar there too).
+- [judged] The rail overlay sits on the root `TabView` and ignores the safe area, so its controls land in the rail and not inside the content.
+- [judged] The `TabView` selection never points at a hidden tab.
+- [judged] The toggle has the same frame on every screen, open or closed.
+- [judged] Rail controls are 44 × 44 icon buttons with no pill behind the root controls.
+- [judged] The toggle uses the same glyph open and closed.
+- [judged] On the rail path, top-level destinations hide the system Back, add no toolbar items, and put their page actions in a `RailPill` under the toggle.
+- [judged] On the rail path, no pushed page carries a `.primaryAction` or second toolbar item.
+- [judged] Back is never hidden without also dropping the toolbar items and adding a `RailPill` for the page actions.
+- [judged] On the rail path, pages two levels deep hide the system Back and draw their own Back in the content header.
+- [judged] Off the rail path, the same pages keep system Back and toolbar items unchanged.
+- [judged] Every pushed page has a tab-bar rule, so the rail tab buttons do not come back.
+- [judged] Navigation is one route state with one destination: picking a sidebar destination replaces the current page and never stacks.
+- [judged] The sidebar highlights the current destination.
+- [judged] A tap on the toggle pushes when the leftover content width is above the push floor (content reflows narrower beside the sidebar, no dim); below the floor it opens over mode.
+- [judged] A swipe in from the left screen edge peeks over: content does not move or reflow, visible content dims, and the rail column stays undimmed.
+- [judged] The push floor is computed from window width (content width plus `railInset`), never from content width alone.
+- [judged] Once both push and over are live, sidebar state is one enum (closed, pushed, peeking), not two booleans.
+- [judged] A toggle tap during a peek promotes it to pushed; a toggle tap while pushed closes; an edge swipe while pushed does nothing; picking a row closes a peek and leaves a pushed sidebar open.
+- [judged] Only pushed versus closed is persisted; a peek never survives launch, fold or rotation.
+- [judged] The edge swipe opens the sidebar on root destinations only; a page that shows a Back keeps the left edge for back, and the open gesture is not attached above a `NavigationStack` that can pop.
+- [judged] The swipe is never the only way to anything: the toggle is the second route for VoiceOver and Switch Control.
+- [judged] Open uses `.spring(duration: 0.35, bounce: 0)` and close `.spring(duration: 0.25, bounce: 0)`, through `withAnimation` only; restored state at launch or unfold is not animated.
+- [judged] Under Reduce Motion nothing slides: the sidebar, dim and pane fade, and the edge swipe does not track.
+- [judged] No `.transaction { }` is used without `value:`.
+- [judged] The sidebar drag never uses `.none` as its gesture mask.
+- [judged] No `.sheet` is declared inside the sidebar or rail overlay; sheets are owned at the root.
+- [judged] Simulator proof ran in dark and light, covering the rail checks in `references/proof.md` and app-resizability's Duo acceptance checks.
+- [judged] Reduce Motion is proven with a frame sheet from a recording, not a single screenshot.
+- [judged] Commit feel, back-swipe conflict and VoiceOver are reported as unproven until tried on the real phone.
+- [judged] Choices put to the owner are shown as real simulator screenshots sent as files, never diagrams or mockups.
+- [judged] Evidence uses invented data, never real task text.
+- [judged] Evidence files are named by round and check and saved in the repo's evidence folder before they are announced.
+- [judged] Inferred values (commit threshold, close method, timings) are not called Todoist's.
+- [judged] Over mode is not described as unreachable on the Duo.
+- [judged] Web: no rail nav is promised in Safari, and the Home Screen route is offered before building anything.
+- [judged] Web: the viewport meta has `viewport-fit=cover`.
+- [judged] Web: there is one nav landmark while the rail nav shows.
+- [judged] Web: the rail nav is centred vertically to clear the clock and Wi-Fi, with rows at least 44 pt tall and a filled background on the current page.
+- [judged] Web: content keeps `env()` padding on the non-rail sides only.
+- [judged] Web: while the rail shows, the header has a fixed top padding, so the zero-inset top blur does not smear its title.
+- [judged] Web: the debug inset readout is removed before any build the owner can see.
